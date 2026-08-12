@@ -574,3 +574,78 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+
+Market Day Web
+
+const firebaseConfig = {
+  apiKey: "xxxx",
+  authDomain: "xxxx.firebaseapp.com",
+  projectId: "xxxx",
+  storageBucket: "xxxx",
+  messagingSenderId: "xxxx",
+  appId: "xxxx"
+};
+
+<script type="module">
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getFirestore } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig = {
+  apiKey: "API_KEY_ANDA",
+  authDomain: "PROJECT.firebaseapp.com",
+  projectId: "PROJECT_ID"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+console.log("Firebase aktif");
+</script>
+
+import { collection, addDoc } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+await addDoc(collection(db, "pesanan"), {
+  nama: "Ahmad",
+  menu: "Kue Cubit",
+  jumlah: 2,
+  total: 20000
+});
+
+import { collection, getDocs } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const querySnapshot = await getDocs(collection(db,"pesanan"));
+
+querySnapshot.forEach((doc)=>{
+    console.log(doc.data());
+});
+
+import { onSnapshot, collection } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+onSnapshot(collection(db,"pesanan"),(snapshot)=>{
+
+ snapshot.forEach((doc)=>{
+   console.log(doc.data());
+ });
+
+});
+
+gambar_es_pisang_ijo.jpg
+          ↓
+Firebase Storage
+          ↓
+URL gambar
+          ↓
+Ditampilkan di website
+
